@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Dashboard</title>
+<style>
+body { font-family: Arial; background:#111; color:#eee; }
+.card { margin:20px; padding:20px; background:#222; border-radius:10px; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>Crypto</h2>
+<div id="crypto">Loading...</div>
+</div>
+
+<script>
+async function loadCrypto() {
+  const r = await fetch(
+  "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=gbp"
+  );
+  
+  const data = await r.json();
+
+  document.getElementById("crypto").innerHTML =
+    "BTC £" + data.bitcoin.gbp +
+    "<br>ETH £" + data.ethereum.gbp;
+}
+
+loadCrypto();
+setInterval(loadCrypto, 30000);
+</script>
+
+</body>
+</html>
